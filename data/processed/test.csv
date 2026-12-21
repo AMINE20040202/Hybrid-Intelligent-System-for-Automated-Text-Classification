@@ -1,0 +1,201 @@
+text,label
+2024-05-26 11:04:09 Loaded 3413 records from C:\data\out.txt,info
+"2024-05-27 05:36:38 payload size=5557 bytes, headers parsed",debug
+2024-05-25 19:39:43 Failed to write /dev/sda1: no space left on device,error
+2024-05-27 19:22:09 Failed to write /var/log/app.log: no space left on device,error
+2024-05-16 01:56:27 Multiple login attempts from host3.local blocked,security
+2024-05-11 21:08:46 thread pool size set to 931,debug
+2024-05-25 17:34:00 Loaded 1573 records from /var/log/app.log,info
+2024-05-14 15:03:09 Failed password for root from host7.local,security
+2024-05-18 11:12:26 User session started for client host10.local,info
+2024-05-05 20:52:25 [WARN] Config key legacy_mode is deprecated,warning
+2024-05-13 15:04:36 cache miss for key user:7828,debug
+2024-05-14 13:21:34 [INFO] Server listening on port 2504,info
+2024-05-04 02:21:10 [DEBUG] cache miss for key user:329,debug
+2024-05-06 11:35:35 Access denied to /dev/sda1 for user 9136,security
+2024-05-03 00:26:40 thread pool size set to 1084,debug
+2024-05-25 10:06:05 Invalid token presented by client host9.local,security
+2024-05-12 03:34:37 Failed to write C:\data\out.txt: no space left on device,error
+2024-05-16 06:46:57 Config key legacy_mode is deprecated,warning
+2024-05-01 23:37:15 [ERROR] Cannot open socket to host15.local:3105,error
+2024-05-12 20:19:15 variable state=302 after loop iteration,debug
+2024-05-26 15:57:53 [WARN] Config key legacy_mode is deprecated,warning
+2024-05-21 22:34:26 [INFO] Loaded 435 records from C:\data\out.txt,info
+2024-05-21 23:42:42 [WARN] Disk usage at 9996% on /var/log/app.log,warning
+2024-05-02 22:36:03 Retrying request to host12.local (attempt 4419),warning
+2024-05-11 11:26:48 thread pool size set to 5773,debug
+2024-05-08 01:15:05 Worker 7168 registered with scheduler,info
+"2024-05-24 03:11:20 Service host6.local crashed unexpectedly, exit code 5202",error
+2024-05-25 02:34:14 Database query failed with code 7145,error
+2024-05-21 16:02:57 Suspicious payload detected from host19.local,security
+"2024-05-02 19:47:52 payload size=4044 bytes, headers parsed",debug
+2024-05-22 01:05:13 Cannot open socket to host20.local:6209,error
+2024-05-16 14:21:11 [INFO] User session started for client host4.local,info
+2024-05-27 02:33:16 variable state=5986 after loop iteration,debug
+2024-05-19 00:32:45 Invalid token presented by client host5.local,security
+2024-05-13 05:08:17 [DEBUG] thread pool size set to 9371,debug
+2024-05-26 09:05:36 Suspicious payload detected from host8.local,security
+2024-05-14 03:16:39 Server listening on port 2302,info
+2024-05-02 04:10:48 [ERROR] Cannot open socket to host11.local:9300,error
+"2024-05-06 18:35:54 payload size=2569 bytes, headers parsed",debug
+"2024-05-18 08:08:40 payload size=4106 bytes, headers parsed",debug
+2024-05-01 13:52:31 User session started for client host12.local,info
+2024-05-24 14:18:40 Unhandled exception in worker 841: NullPointerException,error
+2024-05-23 03:26:29 thread pool size set to 8613,debug
+2024-05-03 16:34:32 Permission denied: /dev/sda1,security
+"2024-05-16 15:08:10 Service host16.local crashed unexpectedly, exit code 6127",error
+2024-05-25 17:40:37 Database query failed with code 5645,error
+2024-05-12 13:47:35 Slow query detected: 6047ms,warning
+2024-05-21 23:39:49 [INFO] Cache warmed in 9561ms,info
+2024-05-15 15:32:33 Failed password for root from host3.local,security
+2024-05-28 16:26:44 Cannot open socket to host9.local:1525,error
+2024-05-18 04:30:22 thread pool size set to 4804,debug
+2024-05-23 15:41:45 Access denied to /var/log/app.log for user 9097,security
+2024-05-26 17:49:30 Multiple login attempts from host17.local blocked,security
+2024-05-25 09:24:29 Cache warmed in 6499ms,info
+"2024-05-08 02:12:08 payload size=5346 bytes, headers parsed",debug
+2024-05-08 04:50:36 Server listening on port 350,info
+2024-05-07 10:26:19 Failed password for root from host5.local,security
+2024-05-12 23:08:16 Config key legacy_mode is deprecated,warning
+2024-05-19 19:29:40 Loaded 2214 records from C:\data\out.txt,info
+2024-05-12 16:00:42 [INFO] Server listening on port 8211,info
+2024-05-18 00:24:50 Cache warmed in 4083ms,info
+2024-05-19 11:51:20 Invalid token presented by client host19.local,security
+2024-05-13 19:33:18 Retrying request to host9.local (attempt 9591),warning
+2024-05-13 02:38:06 Failed password for root from host15.local,security
+2024-05-17 00:55:49 Retrying request to host8.local (attempt 3388),warning
+2024-05-17 11:39:48 [WARN] Disk usage at 7570% on /dev/sda1,warning
+2024-05-11 02:53:29 User session started for client host2.local,info
+2024-05-27 23:16:10 Unhandled exception in worker 5681: NullPointerException,error
+2024-05-22 10:27:47 Worker 647 registered with scheduler,info
+2024-05-16 06:37:30 Multiple login attempts from host3.local blocked,security
+2024-05-28 14:57:50 Unhandled exception in worker 2249: NullPointerException,error
+"2024-05-07 23:30:17 [DEBUG] payload size=8780 bytes, headers parsed",debug
+2024-05-24 03:14:47 Invalid token presented by client host4.local,security
+2024-05-04 00:47:11 [WARN] Config key legacy_mode is deprecated,warning
+2024-05-11 17:49:39 Invalid token presented by client host2.local,security
+2024-05-04 11:56:53 Memory usage high on host1.local: 9814%,warning
+2024-05-18 17:00:52 Cache warmed in 1682ms,info
+2024-05-02 01:50:25 [DEBUG] cache miss for key user:1107,debug
+2024-05-07 04:48:16 Failed password for root from host1.local,security
+2024-05-09 09:29:42 Cache warmed in 3028ms,info
+2024-05-17 12:40:59 Job 4489 completed successfully,info
+"2024-05-13 05:48:34 [ERROR] Service host11.local crashed unexpectedly, exit code 6822",error
+2024-05-27 12:50:31 Multiple login attempts from host14.local blocked,security
+2024-05-02 01:22:41 Failed password for root from host20.local,security
+2024-05-22 20:25:48 Slow query detected: 726ms,warning
+2024-05-19 07:10:06 Failed to write C:\data\out.txt: no space left on device,error
+2024-05-05 18:24:27 Slow query detected: 8370ms,warning
+2024-05-24 21:40:06 Config key legacy_mode is deprecated,warning
+2024-05-05 20:55:48 Disk usage at 9067% on /dev/sda1,warning
+2024-05-02 05:09:03 Suspicious payload detected from host9.local,security
+2024-05-11 08:33:29 Connection to host3.local timed out after 6359s,error
+2024-05-01 02:13:14 Slow query detected: 1425ms,warning
+2024-05-21 19:29:04 [WARN] Retrying request to host10.local (attempt 1997),warning
+2024-05-19 20:04:31 [INFO] User session started for client host9.local,info
+2024-05-26 19:14:40 Loaded 2984 records from C:\data\out.txt,info
+2024-05-27 01:32:50 Access denied to /dev/sda1 for user 8463,security
+2024-05-11 08:55:04 [WARN] Retrying request to host8.local (attempt 388),warning
+2024-05-24 18:38:34 Access denied to C:\data\out.txt for user 6458,security
+2024-05-17 15:00:21 [ERROR] Connection to host2.local timed out after 3812s,error
+2024-05-15 12:17:59 [ERROR] Cannot open socket to host6.local:8752,error
+2024-05-15 09:10:25 Cache warmed in 3872ms,info
+2024-05-23 07:24:49 Job 207 completed successfully,info
+2024-05-18 15:41:49 Unhandled exception in worker 9038: NullPointerException,error
+2024-05-19 04:48:52 Disk usage at 5153% on /var/log/app.log,warning
+2024-05-26 12:09:08 Memory usage high on host17.local: 1476%,warning
+2024-05-15 13:15:11 Multiple login attempts from host5.local blocked,security
+2024-05-18 18:23:02 variable state=8221 after loop iteration,debug
+2024-05-07 17:02:22 Config key legacy_mode is deprecated,warning
+2024-05-05 19:34:52 Memory usage high on host17.local: 1926%,warning
+2024-05-16 10:15:00 Suspicious payload detected from host16.local,security
+2024-05-10 22:44:38 Config key legacy_mode is deprecated,warning
+2024-05-22 23:19:01 Config key legacy_mode is deprecated,warning
+2024-05-18 22:02:42 [ERROR] Unhandled exception in worker 4267: NullPointerException,error
+2024-05-11 02:53:48 Database query failed with code 7598,error
+2024-05-15 17:17:52 Invalid token presented by client host3.local,security
+2024-05-09 20:37:42 [ERROR] Failed to write C:\data\out.txt: no space left on device,error
+2024-05-08 08:35:19 [DEBUG] variable state=9996 after loop iteration,debug
+2024-05-03 23:27:05 [DEBUG] variable state=6019 after loop iteration,debug
+2024-05-02 04:59:20 cache miss for key user:7641,debug
+2024-05-08 22:47:41 [ERROR] Database query failed with code 80,error
+"2024-05-22 02:02:53 [DEBUG] payload size=5277 bytes, headers parsed",debug
+2024-05-23 14:31:10 Cannot open socket to host16.local:6704,error
+2024-05-28 11:29:16 thread pool size set to 4512,debug
+2024-05-01 17:59:10 Slow query detected: 1648ms,warning
+2024-05-19 07:31:35 [WARN] Config key legacy_mode is deprecated,warning
+2024-05-22 15:58:30 Multiple login attempts from host7.local blocked,security
+2024-05-19 07:42:55 Failed to write C:\data\out.txt: no space left on device,error
+2024-05-05 14:18:52 Suspicious payload detected from host6.local,security
+2024-05-07 22:37:31 [DEBUG] entering function parse_line with args=8526,debug
+2024-05-24 18:00:16 Retrying request to host15.local (attempt 4375),warning
+2024-05-21 21:29:21 cache miss for key user:4991,debug
+2024-05-05 03:02:00 Cache warmed in 183ms,info
+2024-05-10 10:10:40 Multiple login attempts from host16.local blocked,security
+2024-05-17 02:50:32 Connection to host11.local timed out after 8609s,error
+2024-05-25 15:08:32 Failed password for root from host12.local,security
+2024-05-06 15:08:12 [INFO] User session started for client host13.local,info
+2024-05-14 01:25:32 Disk usage at 7392% on /dev/sda1,warning
+2024-05-10 10:31:25 Cache warmed in 652ms,info
+2024-05-07 01:37:47 [WARN] Slow query detected: 7974ms,warning
+2024-05-01 16:52:49 Connection to host13.local timed out after 4204s,error
+2024-05-17 05:01:02 [ERROR] Cannot open socket to host10.local:7261,error
+2024-05-20 22:37:16 Connection to host19.local timed out after 6367s,error
+2024-05-27 04:22:18 [ERROR] Failed to write /var/log/app.log: no space left on device,error
+2024-05-04 14:05:42 [WARN] Slow query detected: 993ms,warning
+2024-05-10 12:55:39 [INFO] Job 4062 completed successfully,info
+2024-05-20 13:05:04 variable state=1493 after loop iteration,debug
+2024-05-22 06:33:58 [ERROR] Unhandled exception in worker 4332: NullPointerException,error
+2024-05-23 03:12:01 query plan selected index idx_3969,debug
+2024-05-19 17:09:27 Connection to host5.local timed out after 8939s,error
+2024-05-11 20:11:53 Loaded 2186 records from /var/log/app.log,info
+2024-05-21 08:45:11 Server listening on port 5418,info
+2024-05-16 06:07:08 entering function parse_line with args=4679,debug
+2024-05-16 18:38:30 thread pool size set to 6733,debug
+2024-05-25 06:40:13 [INFO] Loaded 9989 records from C:\data\out.txt,info
+2024-05-15 22:36:48 Invalid token presented by client host14.local,security
+2024-05-21 11:10:23 [DEBUG] cache miss for key user:1655,debug
+2024-05-22 13:12:52 [DEBUG] entering function parse_line with args=700,debug
+2024-05-01 02:47:33 query plan selected index idx_2325,debug
+2024-05-16 05:12:57 [WARN] Retrying request to host2.local (attempt 4367),warning
+2024-05-10 21:47:42 query plan selected index idx_7429,debug
+2024-05-27 21:37:07 Failed password for root from host14.local,security
+2024-05-14 10:25:44 Cache warmed in 4921ms,info
+2024-05-01 02:00:26 [DEBUG] variable state=5133 after loop iteration,debug
+2024-05-24 10:12:48 query plan selected index idx_2617,debug
+2024-05-21 21:30:18 Disk usage at 8109% on C:\data\out.txt,warning
+2024-05-27 18:04:52 Disk usage at 1595% on /dev/sda1,warning
+2024-05-06 17:14:08 [ERROR] Database query failed with code 6474,error
+"2024-05-11 09:58:00 [ERROR] Service host18.local crashed unexpectedly, exit code 3556",error
+2024-05-22 20:15:06 Cache warmed in 7983ms,info
+2024-05-15 17:08:39 User session started for client host1.local,info
+2024-05-15 17:18:24 Retrying request to host19.local (attempt 4),warning
+2024-05-24 16:07:24 Response time 1221ms exceeds threshold,warning
+2024-05-05 16:04:54 Slow query detected: 448ms,warning
+2024-05-08 20:18:31 Database query failed with code 568,error
+2024-05-21 16:09:10 Permission denied: /dev/sda1,security
+"2024-05-23 17:18:11 payload size=2726 bytes, headers parsed",debug
+2024-05-23 09:58:39 Invalid token presented by client host15.local,security
+2024-05-23 03:48:22 Server listening on port 8889,info
+2024-05-28 17:09:47 cache miss for key user:8571,debug
+2024-05-10 14:47:59 Retrying request to host1.local (attempt 5222),warning
+2024-05-14 22:13:26 Access denied to /var/log/app.log for user 6862,security
+2024-05-01 07:02:08 entering function parse_line with args=2642,debug
+2024-05-14 12:24:47 Failed password for root from host16.local,security
+2024-05-26 23:02:25 [INFO] User session started for client host1.local,info
+2024-05-10 05:45:45 Failed to write C:\data\out.txt: no space left on device,error
+2024-05-21 22:49:29 Cannot open socket to host15.local:1594,error
+2024-05-10 06:00:07 Multiple login attempts from host20.local blocked,security
+2024-05-17 09:21:07 Server listening on port 8295,info
+2024-05-25 00:21:51 Config key legacy_mode is deprecated,warning
+2024-05-06 18:54:16 [INFO] Worker 4573 registered with scheduler,info
+2024-05-26 23:57:27 [WARN] Slow query detected: 6810ms,warning
+2024-05-21 10:36:54 cache miss for key user:1355,debug
+2024-05-15 09:49:54 Suspicious payload detected from host2.local,security
+2024-05-27 22:49:39 Access denied to /var/log/app.log for user 2659,security
+"2024-05-19 18:46:26 [ERROR] Service host8.local crashed unexpectedly, exit code 2391",error
+2024-05-01 07:34:22 Loaded 2467 records from /var/log/app.log,info
+2024-05-16 20:19:12 [ERROR] Cannot open socket to host2.local:9005,error
+2024-05-20 10:23:11 [INFO] Server listening on port 4307,info
+2024-05-17 13:53:58 thread pool size set to 7252,debug
+2024-05-11 08:23:23 Access denied to C:\data\out.txt for user 7371,security

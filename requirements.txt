@@ -1,0 +1,13 @@
+pandas
+numpy
+scikit-learn
+pyyaml
+pydantic>=2
+joblib
+psutil
+openai
+fastapi
+httpx
+uvicorn[standard]
+streamlit
+pytest

@@ -1,0 +1,1 @@
+{"ts": "2026-12-21T14:23:35+00:00", "label": "error", "confidence": 0.99, "route": "regex", "reason": "regex_match", "degraded": false, "latency_ms": 0.0079, "n_chars": 33}

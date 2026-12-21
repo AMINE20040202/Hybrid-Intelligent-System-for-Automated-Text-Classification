@@ -1,0 +1,84 @@
+labels: [error, warning, info, debug, security]
+
+preprocessing:
+  lowercase: false
+  mask_timestamps: true
+  mask_ids: true
+  mask_paths: true
+  max_chars: 2000
+
+regex:
+  confidence: 0.99
+  conflict_confidence: 0.40
+  rules:                     # order = priority on conflict
+    - {name: auth_failure, label: security, pattern: '\b(failed password|authentication failed|unauthorized|access denied|permission denied|invalid token|sql injection|brute.?force)\b'}
+    - {name: level_error,  label: error,    pattern: '\b(error|fatal|critical|exception|traceback|segmentation fault|panic)\b'}
+    - {name: level_warn,   label: warning,  pattern: '\b(warn|warning|deprecated)\b'}
+    - {name: level_debug,  label: debug,    pattern: '\b(debug|trace)\b'}
+    - {name: level_info,   label: info,     pattern: '\b(info|started|listening on|connected|completed successfully)\b'}
+
+ml:
+  model_path: models/ml_engine.joblib
+  test_split_path: data/processed/test.csv
+  test_size: 0.2
+  random_state: 42
+  calibrate: false
+  calibration_cv: 3
+  tfidf:
+    word_ngram_range: [1, 2]
+    char_ngram_range: [3, 5]
+    min_df: 1
+    sublinear_tf: true
+  logreg:
+    C: 4.0
+    max_iter: 1000
+    class_weight: balanced
+
+llm:
+  provider: deepseek          # deepseek | qwen | ollama
+  temperature: 0.0
+  max_tokens: 60
+  timeout_s: 30
+  max_retries: 2
+  retry_backoff_s: 1.0
+  json_mode: true
+  default_confidence: 0.8     # used when the model reports none
+  max_input_chars: 2000
+  providers:
+    # VERIFY model names and prices against each provider's current docs.
+    # Prices are USD per 1M tokens; 0.0 = cost not tracked until you fill them in.
+    deepseek:
+      base_url: https://api.deepseek.com
+      model: deepseek-chat
+      api_key_env: DEEPSEEK_API_KEY
+      price_in_per_1m: 0.0
+      price_out_per_1m: 0.0
+    qwen:
+      base_url: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
+      model: qwen-plus
+      api_key_env: DASHSCOPE_API_KEY
+      price_in_per_1m: 0.0
+      price_out_per_1m: 0.0
+    ollama:
+      base_url: http://localhost:11434/v1
+      model: qwen2.5:7b
+      api_key_env: null
+      price_in_per_1m: 0.0
+      price_out_per_1m: 0.0
+
+router:
+  regex_accept_ambiguous: false
+  ml_min_confidence: 0.75
+  ml_max_entropy: 0.60
+  ml_min_margin: 0.15
+  complex_max_chars: 800
+  complex_max_lines: 6
+  use_llm: true
+  max_llm_calls: null         # per budget window (see Router.reset_budget)
+  max_llm_cost_usd: null
+
+api:
+  max_batch_size: 1000
+  use_llm: false              # real LLM calls cost money and need the provider API key
+  log_path: logs/classifications.jsonl
+  log_text: false             # raw logs may contain sensitive data; off by default

@@ -1,0 +1,7 @@
+{
+  "source": "synthetic_dev",
+  "dev_data": true,
+  "n_total": 1000,
+  "n_train": 800,
+  "n_test": 200
+}
