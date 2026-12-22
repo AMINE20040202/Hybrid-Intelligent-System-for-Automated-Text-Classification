@@ -8,7 +8,6 @@ import pandas as pd
 
 from .config import AppConfig
 from .engines.llm_engine import LLMEngine
-from .engines.ml_engine import MLEngine
 from .engines.regex_engine import RegexEngine
 from .logging_utils import DecisionLogger
 from .router import Router
@@ -19,12 +18,14 @@ def build_router(cfg: AppConfig, use_llm: bool | None = None,
     """Build engines + router. The ML engine is optional (missing model file -> None);
     the LLM engine is created only when enabled and its API key is present."""
     regex = RegexEngine(cfg.regex)
-    mp = Path(model_path or cfg.ml.model_path)
-    ml = MLEngine.load(cfg.ml, mp) if mp.is_file() else None
-    if ml is not None:
-        unknown = set(ml.pipeline.classes_) - set(cfg.labels)
+    mp = Path(model_path or cfg.ml.model_dir)
+    ml = None
+    if (mp / "hybrid_meta.json").is_file():
+        from .engines.bert_engine import BertEngine  # lazy: importing torch is slow
+        ml = BertEngine.load(cfg.ml, mp)
+        unknown = set(ml.labels) - set(cfg.labels)
         if unknown:
-            raise ValueError(f"Model classes not in config labels: {sorted(unknown)}")
+            raise ValueError(f"Model labels not in config labels: {sorted(unknown)}")
     llm = None
     if cfg.api.use_llm if use_llm is None else use_llm:
         env = cfg.llm.active.api_key_env

@@ -1,9 +1,10 @@
 pandas
 numpy
 scikit-learn
+torch
+transformers
 pyyaml
 pydantic>=2
-joblib
 psutil
 openai
 fastapi

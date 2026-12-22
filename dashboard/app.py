@@ -32,7 +32,7 @@ except (RuntimeError, ValueError, OSError) as e:
     st.stop()
 st.sidebar.write({k: ("on" if v else "off") for k, v in status.items()})
 if not status["ml"]:
-    st.sidebar.warning("No ML model found. Run scripts/train_ml.py. Only regex rules are active.")
+    st.sidebar.warning("No BERT model found. Run scripts/train_bert.py. Only regex rules are active.")
 logger = DecisionLogger(cfg.api.log_path, cfg.api.log_text)
 
 tab_cls, tab_rep, tab_mon = st.tabs(["Classify", "Evaluation reports", "Monitoring"])

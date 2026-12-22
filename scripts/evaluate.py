@@ -12,7 +12,6 @@ import sklearn
 from hybrid_clf.config import load_config
 from hybrid_clf.data import load_dataset
 from hybrid_clf.engines.llm_engine import LLMEngine
-from hybrid_clf.engines.ml_engine import MLEngine
 from hybrid_clf.engines.regex_engine import RegexEngine
 from hybrid_clf.evaluation.compare import (evaluate, hybrid, llm_only, ml_only, regex_only,
                                            save_report, summary_table)
@@ -56,7 +55,12 @@ def main() -> None:
 
     pre = Preprocessor(cfg.preprocessing)
     regex = RegexEngine(cfg.regex)
-    ml = MLEngine.load(cfg.ml) if {"ml", "hybrid"} & set(names) else None
+    ml = None
+    if {"ml", "hybrid"} & set(names):
+        if not (Path(cfg.ml.model_dir) / "hybrid_meta.json").is_file():
+            sys.exit(f"BERT model not found in {cfg.ml.model_dir}. Run scripts/train_bert.py first.")
+        from hybrid_clf.engines.bert_engine import BertEngine  # lazy: importing torch is slow
+        ml = BertEngine.load(cfg.ml)
 
     llm = None
     if a.use_llm:
@@ -76,7 +80,7 @@ def main() -> None:
 
     meta = {"timestamp": datetime.now().isoformat(timespec="seconds"), "split": str(split),
             "n_evaluated": len(df), "dev_data": dev, "split_meta": split_meta,
-            "hybrid_uses_llm": llm is not None, "llm_provider": cfg.llm.provider if llm else None,
+            "hybrid_uses_llm": llm is not None, "ml_model": cfg.ml.model_name, "llm_provider": cfg.llm.provider if llm else None,
             "llm_model": cfg.llm.active.model if llm else None, "router": cfg.router.model_dump(),
             "python": platform.python_version(), "sklearn": sklearn.__version__}
     paths = save_report(report, meta, a.out)

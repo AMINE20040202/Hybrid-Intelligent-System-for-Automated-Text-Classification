@@ -1,0 +1,276 @@
+{
+  "meta": {
+    "timestamp": "2026-12-21T17:22:04",
+    "split": "data\\requirements\\test.csv",
+    "n_evaluated": 80,
+    "dev_data": false,
+    "split_meta": {
+      "source": "data\\raw\\logs.csv",
+      "dev_data": false,
+      "n_total": 400,
+      "n_train": 320,
+      "n_test": 80
+    },
+    "hybrid_uses_llm": false,
+    "llm_provider": null,
+    "llm_model": null,
+    "router": {
+      "regex_accept_ambiguous": false,
+      "ml_min_confidence": 0.75,
+      "ml_max_entropy": 0.6,
+      "ml_min_margin": 0.15,
+      "complex_max_chars": 800,
+      "complex_max_lines": 6,
+      "use_llm": true,
+      "max_llm_calls": null,
+      "max_llm_cost_usd": null
+    },
+    "python": "3.12.4",
+    "sklearn": "1.5.1"
+  },
+  "results": {
+    "regex": {
+      "metrics": {
+        "n": 80,
+        "accuracy": 0.0,
+        "coverage": 0.0,
+        "macro": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "weighted": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "per_class": {
+          "Functional": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 40
+          },
+          "Nonfunctional": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 40
+          }
+        },
+        "confusion": {
+          "rows_true": [
+            "Functional",
+            "Nonfunctional"
+          ],
+          "cols_pred": [
+            "Functional",
+            "Nonfunctional",
+            "<none>"
+          ],
+          "matrix": [
+            [
+              0,
+              0,
+              40
+            ],
+            [
+              0,
+              0,
+              40
+            ]
+          ]
+        }
+      },
+      "profile": {
+        "n_items": 80,
+        "wall_s": 0.0016782000002422137,
+        "cpu_s": 0.0,
+        "cpu_util_pct": 0.0,
+        "throughput_per_s": 47670.12274368588,
+        "mean_latency_ms": 0.02097750000302767,
+        "peak_py_mem_mb": null,
+        "rss_mb": 150.7734375
+      },
+      "engine_latency_ms": {
+        "mean": 0.0001200000156131864,
+        "p50": 9.999985195463523e-05,
+        "p95": 0.00019999974938400555,
+        "max": 0.0006999998731771484
+      },
+      "route_share": {
+        "none": 1.0
+      },
+      "degraded": 0,
+      "llm": {
+        "calls": 0,
+        "errors": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cost_usd": 0
+      }
+    },
+    "ml": {
+      "metrics": {
+        "n": 80,
+        "accuracy": 0.9375,
+        "coverage": 1.0,
+        "macro": {
+          "precision": 0.9377736085053159,
+          "recall": 0.9375,
+          "f1": 0.9374902328488826
+        },
+        "weighted": {
+          "precision": 0.9377736085053158,
+          "recall": 0.9375,
+          "f1": 0.9374902328488826
+        },
+        "per_class": {
+          "Functional": {
+            "precision": 0.9487179487179487,
+            "recall": 0.925,
+            "f1": 0.9367088607594937,
+            "support": 40
+          },
+          "Nonfunctional": {
+            "precision": 0.926829268292683,
+            "recall": 0.95,
+            "f1": 0.9382716049382716,
+            "support": 40
+          }
+        },
+        "confusion": {
+          "rows_true": [
+            "Functional",
+            "Nonfunctional"
+          ],
+          "cols_pred": [
+            "Functional",
+            "Nonfunctional",
+            "<none>"
+          ],
+          "matrix": [
+            [
+              37,
+              3,
+              0
+            ],
+            [
+              2,
+              38,
+              0
+            ]
+          ]
+        }
+      },
+      "profile": {
+        "n_items": 80,
+        "wall_s": 0.013788100000056147,
+        "cpu_s": 0.015625,
+        "cpu_util_pct": 113.32235768478886,
+        "throughput_per_s": 5802.10471346119,
+        "mean_latency_ms": 0.17235125000070184,
+        "peak_py_mem_mb": null,
+        "rss_mb": 151.18359375
+      },
+      "engine_latency_ms": {
+        "mean": 0.14730249999956868,
+        "p50": 0.14730249999956868,
+        "p95": 0.14730249999956868,
+        "max": 0.14730249999956868
+      },
+      "route_share": {
+        "ml": 1.0
+      },
+      "degraded": 0,
+      "llm": {
+        "calls": 0,
+        "errors": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cost_usd": 0
+      }
+    },
+    "hybrid": {
+      "metrics": {
+        "n": 80,
+        "accuracy": 0.9375,
+        "coverage": 1.0,
+        "macro": {
+          "precision": 0.9377736085053159,
+          "recall": 0.9375,
+          "f1": 0.9374902328488826
+        },
+        "weighted": {
+          "precision": 0.9377736085053158,
+          "recall": 0.9375,
+          "f1": 0.9374902328488826
+        },
+        "per_class": {
+          "Functional": {
+            "precision": 0.9487179487179487,
+            "recall": 0.925,
+            "f1": 0.9367088607594937,
+            "support": 40
+          },
+          "Nonfunctional": {
+            "precision": 0.926829268292683,
+            "recall": 0.95,
+            "f1": 0.9382716049382716,
+            "support": 40
+          }
+        },
+        "confusion": {
+          "rows_true": [
+            "Functional",
+            "Nonfunctional"
+          ],
+          "cols_pred": [
+            "Functional",
+            "Nonfunctional",
+            "<none>"
+          ],
+          "matrix": [
+            [
+              37,
+              3,
+              0
+            ],
+            [
+              2,
+              38,
+              0
+            ]
+          ]
+        }
+      },
+      "profile": {
+        "n_items": 80,
+        "wall_s": 0.008950100000220118,
+        "cpu_s": 0.015625,
+        "cpu_util_pct": 174.5790549783323,
+        "throughput_per_s": 8938.447614890614,
+        "mean_latency_ms": 0.11187625000275148,
+        "peak_py_mem_mb": null,
+        "rss_mb": 151.2265625
+      },
+      "engine_latency_ms": {
+        "mean": 0.08478125004103276,
+        "p50": 0.08477999986098439,
+        "p95": 0.08487999971293902,
+        "max": 0.08488000062243373
+      },
+      "route_share": {
+        "ml": 1.0
+      },
+      "degraded": 0,
+      "llm": {
+        "calls": 0,
+        "errors": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cost_usd": 0
+      }
+    }
+  }
+}

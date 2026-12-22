@@ -1,7 +1,24 @@
 {
   "source": "synthetic_dev",
   "dev_data": true,
-  "n_total": 1000,
-  "n_train": 800,
-  "n_test": 200
+  "n_total": 600,
+  "n_train": 432,
+  "n_val": 48,
+  "n_test": 120,
+  "ml_model": "distilbert-base-uncased",
+  "temperature": 1.0,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.5352603550310489,
+      "val_loss": 1.322245717048645,
+      "val_acc": 0.6666666865348816
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.1722964975568984,
+      "val_loss": 1.0104053020477295,
+      "val_acc": 1.0
+    }
+  ]
 }

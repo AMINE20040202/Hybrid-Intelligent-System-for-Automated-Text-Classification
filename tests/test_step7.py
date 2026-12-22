@@ -3,6 +3,7 @@ from pathlib import Path
 
 import pandas as pd
 import pytest
+import yaml
 from fastapi.testclient import TestClient
 from streamlit.testing.v1 import AppTest
 
@@ -10,7 +11,6 @@ from hybrid_clf.api import create_app
 from hybrid_clf.config import load_config
 from hybrid_clf.data import make_synthetic
 from hybrid_clf.engines.llm_engine import LLMUsage
-from hybrid_clf.engines.ml_engine import MLEngine
 from hybrid_clf.engines.regex_engine import RegexEngine
 from hybrid_clf.logging_utils import DecisionLogger
 from hybrid_clf.preprocessing import Preprocessor
@@ -25,10 +25,8 @@ def cfg():
 
 
 @pytest.fixture(scope="module")
-def ml(cfg):
-    pre = Preprocessor(cfg.preprocessing)
-    df = make_synthetic(300, cfg.labels, seed=1)
-    return MLEngine(cfg.ml, cfg.labels).fit([pre(t) for t in df["text"]], df["label"].tolist())
+def ml(trained_bert):
+    return trained_bert
 
 
 class StubLLM:
@@ -108,17 +106,17 @@ def test_logging_text_opt_in(cfg, ml, tmp_path):
 
 
 def test_build_router_without_model_and_llm_key(cfg, tmp_path, monkeypatch):
-    router, status = build_router(cfg, model_path=tmp_path / "none.joblib")
+    router, status = build_router(cfg, model_path=tmp_path / "none")
     assert status == {"regex": True, "ml": False, "llm": False}
     monkeypatch.delenv("DEEPSEEK_API_KEY", raising=False)
     with pytest.raises(RuntimeError, match="DEEPSEEK_API_KEY"):
-        build_router(cfg, use_llm=True, model_path=tmp_path / "none.joblib")
+        build_router(cfg, use_llm=True, model_path=tmp_path / "none")
     monkeypatch.setenv("DEEPSEEK_API_KEY", "x")
-    assert build_router(cfg, use_llm=True, model_path=tmp_path / "none.joblib")[1]["llm"] is True
+    assert build_router(cfg, use_llm=True, model_path=tmp_path / "none")[1]["llm"] is True
 
 
 def test_build_router_loads_saved_model(cfg, ml, tmp_path):
-    path = ml.save(tmp_path / "m.joblib")
+    path = ml.save(tmp_path / "bert")
     assert build_router(cfg, model_path=path)[1]["ml"] is True
 
 
@@ -132,7 +130,12 @@ def test_classify_frame_skips_empty_and_logs(cfg, ml, tmp_path):
     assert len((tmp_path / "f.jsonl").read_text().splitlines()) == 2
 
 
-def test_dashboard_runs_and_classifies():
+def test_dashboard_runs_and_classifies(cfg, tmp_path, monkeypatch):
+    # isolate from any real trained model / logs on this machine
+    iso = cfg.model_copy(update={"ml": cfg.ml.model_copy(update={"model_dir": str(tmp_path / "no_model")}),
+                                 "api": cfg.api.model_copy(update={"log_path": str(tmp_path / "d.jsonl")})})
+    (tmp_path / "c.yaml").write_text(yaml.safe_dump(iso.model_dump()))
+    monkeypatch.setenv("HYBRID_CLF_CONFIG", str(tmp_path / "c.yaml"))
     at = AppTest.from_file(str(Path(__file__).resolve().parent.parent / "dashboard" / "app.py"), default_timeout=30).run()
     assert not at.exception
     at.text_area(key="single_text").input("Traceback (most recent call last)")

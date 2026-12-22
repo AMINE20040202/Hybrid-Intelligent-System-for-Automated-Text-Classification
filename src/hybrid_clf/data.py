@@ -72,3 +72,13 @@ def make_synthetic(n: int, labels: list[str], seed: int = 0, tag_prob: float = 0
         ts = f"2024-05-{rng.randint(1, 28):02d} {rng.randint(0, 23):02d}:{rng.randint(0, 59):02d}:{rng.randint(0, 59):02d} "
         rows.append({"text": f"{ts}{tag}{body}", "label": label})
     return pd.DataFrame(rows)
+
+
+def split_validation(df: pd.DataFrame, cfg: AppConfig) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Split the training part into (train, validation). Falls back to an unstratified
+    split when some class is too rare to stratify."""
+    kw = dict(test_size=cfg.ml.val_size, random_state=cfg.ml.random_state)
+    try:
+        return train_test_split(df, stratify=df["label"], **kw)
+    except ValueError:
+        return train_test_split(df, **kw)

@@ -17,22 +17,23 @@ regex:
     - {name: level_debug,  label: debug,    pattern: '\b(debug|trace)\b'}
     - {name: level_info,   label: info,     pattern: '\b(info|started|listening on|connected|completed successfully)\b'}
 
-ml:
-  model_path: models/ml_engine.joblib
+ml:                             # the ML tier is a fine-tuned BERT classifier
+  model_dir: models/bert_engine
   test_split_path: data/processed/test.csv
   test_size: 0.2
+  val_size: 0.1                 # part of the training split held out for monitoring + temperature scaling
   random_state: 42
-  calibrate: false
-  calibration_cv: 3
-  tfidf:
-    word_ngram_range: [1, 2]
-    char_ngram_range: [3, 5]
-    min_df: 1
-    sublinear_tf: true
-  logreg:
-    C: 4.0
-    max_iter: 1000
-    class_weight: balanced
+  model_name: bert-base-uncased # HF hub id or local dir; e.g. distilbert-base-uncased is faster on CPU
+  max_length: 128
+  epochs: 3
+  batch_size: 16
+  predict_batch_size: 64
+  learning_rate: 2.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  class_weight: balanced
+  calibrate_temperature: true
+  device: null                  # null = cuda if available, else cpu
 
 llm:
   provider: deepseek          # deepseek | qwen | ollama

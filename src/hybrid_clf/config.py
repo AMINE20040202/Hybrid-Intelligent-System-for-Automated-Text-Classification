@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 
 import yaml
-from pydantic import BaseModel, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 DEFAULT_CONFIG_PATH = "config/default.yaml"
 CONFIG_ENV_VAR = "HYBRID_CLF_CONFIG"
@@ -38,28 +38,33 @@ class RegexConfig(BaseModel):
     rules: list[RegexRule] = []
 
 
-class TfidfConfig(BaseModel):
-    word_ngram_range: tuple[int, int] = (1, 2)
-    char_ngram_range: tuple[int, int] = (3, 5)
-    min_df: int = Field(1, ge=1)
-    sublinear_tf: bool = True
-
-
-class LogRegConfig(BaseModel):
-    C: float = Field(4.0, gt=0)
-    max_iter: int = Field(1000, gt=0)
-    class_weight: str | None = "balanced"
-
-
 class MLConfig(BaseModel):
-    model_path: str = "models/ml_engine.joblib"
+    """The ML tier is a fine-tuned BERT-style encoder classifier."""
+    model_config = ConfigDict(protected_namespaces=())  # allow `model_name`, `model_dir`
+
+    model_dir: str = "models/bert_engine"
     test_split_path: str = "data/processed/test.csv"
     test_size: float = Field(0.2, gt=0, lt=1)
+    val_size: float = Field(0.1, gt=0, lt=1)
     random_state: int = 42
-    calibrate: bool = False
-    calibration_cv: int = Field(3, ge=2)
-    tfidf: TfidfConfig = TfidfConfig()
-    logreg: LogRegConfig = LogRegConfig()
+    model_name: str = "bert-base-uncased"   # HF hub id or local directory
+    max_length: int = Field(128, gt=0)
+    epochs: int = Field(3, gt=0)
+    batch_size: int = Field(16, gt=0)
+    predict_batch_size: int = Field(64, gt=0)
+    learning_rate: float = Field(2e-5, gt=0)
+    weight_decay: float = Field(0.01, ge=0)
+    warmup_ratio: float = Field(0.1, ge=0, lt=1)
+    class_weight: str | None = "balanced"
+    calibrate_temperature: bool = True
+    device: str | None = None               # None = cuda if available, else cpu
+
+    @field_validator("class_weight")
+    @classmethod
+    def _cw(cls, v: str | None) -> str | None:
+        if v not in (None, "balanced"):
+            raise ValueError("class_weight must be null or 'balanced'")
+        return v
 
 
 class ProviderConfig(BaseModel):

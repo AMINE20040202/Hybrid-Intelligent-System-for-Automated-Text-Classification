@@ -1,0 +1,7 @@
+{
+  "source": "data\\raw\\logs.csv",
+  "dev_data": false,
+  "n_total": 400,
+  "n_train": 320,
+  "n_test": 80
+}
